@@ -1,0 +1,357 @@
+/* ==========================================================
+   Mitchell Thomas Welle — site stylesheet
+   Colours and type are set once here and used on every page.
+   ========================================================== */
+
+/* ---------- Fonts (EB Garamond, stored in the /fonts folder) ---------- */
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/eb-garamond-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/eb-garamond-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/eb-garamond-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/eb-garamond-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------- Colours ---------- */
+:root {
+  --paper: #fbf8f2;        /* page background: warm ivory */
+  --ink: #221e19;          /* main text */
+  --muted: #6b6258;        /* dates, notes */
+  --rule: #d9d0c0;         /* thin lines */
+  --frame: #efe8da;        /* mat around the portrait */
+  --accent: #7b2027;       /* links: oxblood */
+  --accent-hover: #561318;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1a1714;
+    --ink: #ebe4d6;
+    --muted: #a69d8e;
+    --rule: #3c362e;
+    --frame: #2a2520;
+    --accent: #e3a690;
+    --accent-hover: #f3c3b1;
+  }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "EB Garamond", Garamond, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  font-variant-numeric: oldstyle-nums;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.17em;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+em, cite, .title-italic { font-style: italic; }
+cite { font-style: italic; }
+em em, cite em, em cite { font-style: normal; }
+
+p { margin: 0 0 1em; }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--paper); padding: 0.5rem 1rem;
+}
+.skip-link:focus { left: 1rem; top: 1rem; z-index: 10; }
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+  text-align: center;
+  padding: 3.5rem 1rem 0;
+}
+.site-name {
+  margin: 0;
+  font-size: clamp(2.2rem, 7vw, 3.1rem);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1.15;
+}
+.site-name a { color: var(--ink); text-decoration: none; }
+.site-tagline {
+  margin: 0.4rem 0 1.6rem;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+.site-nav {
+  max-width: 46rem;
+  margin: 0 auto;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0.5rem 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.15rem 1.9rem;
+}
+.site-nav a {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  font-size: 1.2rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.site-nav a:hover { color: var(--accent); }
+.site-nav a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+/* ---------- Main column ---------- */
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.75rem 1rem 3rem;
+}
+
+.page-title {
+  margin: 0 0 1.75rem;
+  text-align: center;
+  font-weight: 400;
+  font-size: 2rem;
+  letter-spacing: 0.02em;
+}
+.page-title + .lede { text-align: center; }
+
+.lede {
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 2rem;
+}
+
+h2 {
+  margin: 2.75rem 0 1.1rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 400;
+  font-size: 1.5rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+}
+h3 {
+  margin: 1.75rem 0 0.7rem;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--muted);
+}
+h2 + h3 { margin-top: 0.5rem; }
+
+/* ---------- Home page: portrait beside biography ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+.portrait {
+  margin: 0;
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 6px;
+  background: var(--frame);
+  border: 1px solid var(--rule);
+}
+.affiliation {
+  margin: 1rem 0 0;
+  font-size: 1.02rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.affiliation strong { color: var(--ink); font-weight: 500; }
+.affiliation + .affiliation { margin-top: 0.6rem; }
+.affiliation a { overflow-wrap: anywhere; }
+
+.interests {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  columns: 2;
+  column-gap: 2.5rem;
+}
+.interests li { break-inside: avoid; padding-left: 1em; text-indent: -1em; margin-bottom: 0.2rem; }
+.interests li::before { content: "·"; display: inline-block; width: 1em; text-indent: 0; color: var(--muted); }
+
+.more { margin-top: 1rem; font-style: italic; }
+
+/* ---------- Dated entries (CV style: year column + text) ---------- */
+.entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.entries > li {
+  display: grid;
+  grid-template-columns: 7.25rem 1fr;
+  gap: 0 1.25rem;
+  margin-bottom: 0.9rem;
+}
+.entries .when {
+  color: var(--muted);
+  font-variant-numeric: oldstyle-nums tabular-nums;
+  white-space: nowrap;
+}
+.entries .what > :last-child { margin-bottom: 0; }
+.note {
+  display: block;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin-top: 0.15rem;
+}
+.role { font-weight: 500; }
+.email-hint { color: var(--muted); font-size: 0.92em; font-style: italic; }
+.email-others { margin: 0.8rem 0 0.2rem; }
+
+/* Bibliography entries keep a hanging indent */
+.biblio .what { padding-left: 1.25em; text-indent: -1.25em; }
+.biblio .note { text-indent: 0; }
+
+.doi {
+  font-size: 1.02rem;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Teaching: plain course lists ---------- */
+.courses {
+  margin: 0 0 0.5rem;
+  padding-left: 1.2rem;
+}
+.courses li { margin-bottom: 0.15rem; }
+.courses li::marker { color: var(--muted); }
+
+dl.faculties { margin: 0; }
+dl.faculties dt { margin-top: 0.9rem; font-variant-caps: all-small-caps; letter-spacing: 0.06em; font-size: 1.15rem; }
+dl.faculties dd { margin: 0.1rem 0 0 0; }
+
+/* ---------- CV page extras ---------- */
+.cv-tools {
+  text-align: center;
+  margin: -0.75rem 0 2rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.print-button {
+  font: inherit;
+  font-size: 1rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--rule);
+  padding: 0.2rem 0.9rem 0.3rem;
+  margin-left: 0.5rem;
+  cursor: pointer;
+}
+.print-button:hover { border-color: var(--accent); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.site-footer::before {
+  content: "";
+  display: block;
+  width: 4rem;
+  margin: 0 auto 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.site-footer p { margin: 0.2rem 0; }
+
+/* ---------- Narrow screens (phones) ---------- */
+@media (max-width: 40rem) {
+  body { font-size: 1.15rem; }
+  .site-header { padding-top: 2.25rem; }
+  .site-nav ul { gap: 0.1rem 1.2rem; }
+  main { padding-top: 2rem; }
+  .intro { grid-template-columns: 1fr; gap: 1.5rem; }
+  .intro aside { text-align: center; }
+  .portrait { max-width: 11rem; margin: 0 auto; }
+  .interests { columns: 1; }
+  .entries > li { grid-template-columns: 1fr; }
+  .entries .when { font-size: 1rem; }
+}
+
+/* ---------- Printing (used for "Save as PDF" on the CV page) ---------- */
+@media print {
+  :root {
+    --paper: #fff; --ink: #000; --muted: #444; --rule: #bbb; --accent: #000; --frame: #fff;
+  }
+  body { font-size: 11pt; line-height: 1.4; background: #fff; }
+  .site-nav, .site-footer, .cv-tools, .skip-link { display: none !important; }
+  .site-header { padding-top: 0; }
+  .site-tagline { margin-bottom: 0.75rem; }
+  main { max-width: none; padding: 0; }
+  .page-title { display: none; }
+  a { color: #000; text-decoration: none; }
+  h2 { margin-top: 1.4rem; break-after: avoid; }
+  h3 { break-after: avoid; }
+  .entries > li { break-inside: avoid; margin-bottom: 0.45rem; }
+  @page { margin: 2cm 2.2cm; }
+}
