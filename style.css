@@ -301,6 +301,7 @@ h2 + h3 { margin-top: 0.5rem; }
   cursor: pointer;
 }
 .extras summary:hover { color: var(--accent-hover); }
+.extras > a { padding: 0.1rem 0; font-style: italic; }
 .extras summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 .extras p, .cite-box {
   margin: 0.3rem 0 0.8rem;
