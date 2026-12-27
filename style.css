@@ -420,7 +420,10 @@ dl.faculties dd { margin: 0.1rem 0 0 0; }
 @media (max-width: 40rem) {
   body { font-size: 1.15rem; }
   .site-header { padding-top: 2.25rem; }
-  .site-nav ul { gap: 0.1rem 1.2rem; }
+  /* Scaled to the screen so the tagline and the menu each fit on one line */
+  .site-tagline { font-size: min(1.15rem, 4.3vw); }
+  .site-nav ul { gap: 0.1rem min(1.2rem, 4vw); }
+  .site-nav a { display: block; padding: 0.2rem 0; font-size: min(1.2rem, 4.4vw); }
   main { padding-top: 2rem; }
   .intro { grid-template-columns: 1fr; gap: 1.5rem; }
   .intro aside { text-align: center; }
